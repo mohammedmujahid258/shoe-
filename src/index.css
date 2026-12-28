@@ -2262,4 +2262,276 @@ h3 {
   color: #d4cec4;
 }
 
+/* ==========================================================================
+   18. Popular Products Horizontal Carousel (Aurelius Selection)
+   ========================================================================== */
+.popular-section {
+  background: #000000;
+  color: #f5ead6;
+  padding-block: clamp(4rem, 3rem + 4vw, 6rem);
+  border-top: 1px solid rgba(197, 160, 89, 0.18);
+  overflow: hidden;
+}
+
+.popular-container {
+  inline-size: min(100% - 2.5rem, 84rem);
+  margin-inline: auto;
+  display: grid;
+  gap: 2rem;
+}
+
+.popular-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+}
+
+.popular-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  color: #a69f95;
+  margin-bottom: 0.55rem;
+}
+
+.popular-dash {
+  inline-size: 1.25rem;
+  block-size: 1px;
+  background: #c5a059;
+}
+
+.popular-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 1.3rem + 2.4vw, 3rem);
+  letter-spacing: 0.06em;
+  color: #f5ead6;
+}
+
+.popular-title-muted {
+  color: #c5a059;
+  font-size: 0.68em;
+  letter-spacing: 0.1em;
+  margin-left: 0.5rem;
+}
+
+.popular-controls {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: end;
+}
+
+.popular-arrow-btn {
+  inline-size: 2.35rem;
+  block-size: 2.35rem;
+  border-radius: 50%;
+  border: 1px solid rgba(197, 160, 89, 0.45);
+  background: rgba(16, 15, 14, 0.85);
+  color: #e4be7e;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.popular-arrow-btn:hover {
+  background: rgba(197, 160, 89, 0.2);
+  border-color: #f0d5a4;
+}
+
+.popular-view-all {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  color: #a69f95;
+}
+
+.popular-view-all:hover {
+  color: #c5a059;
+}
+
+.popular-track {
+  display: flex;
+  gap: 1.15rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-block: 0.5rem 1rem;
+  scrollbar-width: none;
+}
+
+.popular-track::-webkit-scrollbar {
+  display: none;
+}
+
+.popular-card {
+  flex: 0 0 clamp(15.5rem, 18vw, 17.5rem);
+  scroll-snap-align: start;
+  border-radius: 0.65rem;
+  border: 1px solid rgba(197, 160, 89, 0.18);
+  background: linear-gradient(180deg, #0b0b0d 0%, #070709 100%);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.popular-card.is-featured,
+.popular-card:hover {
+  border-color: rgba(197, 160, 89, 0.65);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+}
+
+.popular-img-wrap {
+  aspect-ratio: 1 / 1;
+  background: radial-gradient(circle at 50% 45%, rgba(197, 130, 55, 0.16), #060607 72%);
+  overflow: hidden;
+}
+
+.popular-img-wrap img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.popular-card-body {
+  padding: 1rem;
+  display: grid;
+  gap: 0.45rem;
+  flex: 1;
+  align-content: space-between;
+}
+
+.popular-badge {
+  display: inline-block;
+  width: fit-content;
+  padding: 0.22rem 0.5rem;
+  border-radius: 0.25rem;
+  border: 1px solid rgba(197, 160, 89, 0.3);
+  background: rgba(197, 160, 89, 0.08);
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  color: #c5a059;
+}
+
+.popular-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  color: #f5ead6;
+}
+
+.popular-card-sub {
+  margin: 0;
+  font-size: 0.76rem;
+  color: #d4cec4;
+}
+
+.popular-card-specs {
+  margin: 0;
+  font-size: 0.68rem;
+  color: #8e867c;
+}
+
+.popular-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-size: 0.68rem;
+  color: #a69f95;
+}
+
+.popular-price-row {
+  font-size: 0.88rem;
+  padding-top: 0.25rem;
+}
+
+.popular-cta-btn {
+  margin-top: 0.25rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.3rem;
+  border: 1px solid rgba(197, 160, 89, 0.35);
+  background: rgba(197, 160, 89, 0.08);
+  color: #e4be7e;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.popular-cta-btn:hover {
+  background: rgba(197, 160, 89, 0.2);
+  border-color: #f0d5a4;
+}
+
+.popular-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.popular-dot {
+  inline-size: 0.4rem;
+  block-size: 0.4rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.popular-dot.is-active {
+  background: #c5a059;
+  transform: scale(1.25);
+}
+
+/* Page 5 Bespoke Edition Bottom Cards */
+.p5-info-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid rgba(197, 160, 89, 0.22);
+  border-radius: 0.5rem;
+  background: rgba(14, 14, 16, 0.92);
+}
+
+.p5-card-title {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: #f5ead6;
+}
+
+.p5-card-sub {
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  color: #8f887f;
+  line-height: 1.5;
+}
+
+.p5-pill {
+  display: inline-block;
+  width: fit-content;
+  padding: 0.25rem 0.6rem;
+  border-radius: 0.25rem;
+  border: 1px solid rgba(197, 160, 89, 0.4);
+  background: rgba(197, 160, 89, 0.08);
+  color: #e4be7e;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+}
+
+.p5-card-thumb {
+  inline-size: 4.5rem;
+  block-size: 4.5rem;
+  object-fit: cover;
+  border-radius: 0.4rem;
+  flex-shrink: 0;
+}
+
 

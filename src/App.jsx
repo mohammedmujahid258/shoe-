@@ -8,6 +8,9 @@ import WearersJourney from "./components/WearersJourney.jsx";
 import TheCollection from "./components/TheCollection.jsx";
 import VirtualAtelier from "./components/VirtualAtelier.jsx";
 import AureliusAtelier from "./components/AureliusAtelier.jsx";
+import PopularProducts from "./components/PopularProducts.jsx";
+import Page5BespokeEdition from "./components/Page5BespokeEdition.jsx";
+import BrownFormalSeries from "./components/BrownFormalSeries.jsx";
 import CartDrawer from "./components/CartDrawer.jsx";
 import { CheckoutDialog, SearchDialog } from "./components/Dialogs.jsx";
 
@@ -70,6 +73,9 @@ export default function App() {
           onOpenCart={() => setCartOpen(true)}
           onAddItem={handleAddItem}
         />
+        <PopularProducts onAddItem={handleAddItem} />
+        <Page5BespokeEdition onAddItem={handleAddItem} />
+        <BrownFormalSeries onAddItem={handleAddItem} />
         <WearersJourney />
         <TheCollection onAddItem={handleAddItem} onSelectSpec={setSelectedSpec} />
         <VirtualAtelier onReserveBatch={handleAddItem} selectedSpec={selectedSpec} />
