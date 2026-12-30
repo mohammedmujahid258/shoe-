@@ -5,7 +5,7 @@ const NAV_ITEMS = [
   { href: "#hero", label: "Home" },
   { href: "#anatomy", label: "Anatomy" },
   { href: "#aurelius", label: "The Oxford" },
-  { href: "#journey", label: "The Journey" },
+  { href: "#webgl-viewer", label: "3D Viewer" },
   { href: "#collection", label: "Collection" },
   { href: "#atelier", label: "Atelier" },
 ];

@@ -3,10 +3,10 @@ import { useEffect, useState } from "react";
 const SEARCH_ITEMS = [
   { href: "#hero", label: "Timeless Elegance — Hero Film" },
   { href: "#anatomy", label: "Anatomy of Craftsmanship — 6-Layer Breakdown" },
-  { href: "#journey", label: "The Wearer's Journey — Patina, Passport & Care" },
+  { href: "#aurelius", label: "Aurelius / Atelier — The Oxford No. 04" },
+  { href: "#webgl-viewer", label: "3D Model Viewer — WebGL Wireframe & Turntable" },
   { href: "#collection", label: "The Collection — Kensington, Diplomat & Oxford No. 04" },
   { href: "#atelier", label: "The Virtual Atelier — 360° Bespoke Lab" },
-  { href: "#aurelius", label: "Aurelius / Atelier — The Oxford No. 04 ($365)" },
 ];
 
 function useLightDismissFallback(dialogRef) {

@@ -2534,4 +2534,71 @@ h3 {
   flex-shrink: 0;
 }
 
+/* Aurelius Minimal Interactive View Pill Bar & Reflective Surface */
+.aurelius-reflection {
+  inline-size: 76%;
+  block-size: 1px;
+  margin-top: -0.25rem;
+  background: linear-gradient(90deg, transparent, rgba(197, 160, 89, 0.35), transparent);
+  box-shadow: 0 8px 28px rgba(197, 160, 89, 0.14);
+}
+
+.aurelius-view-bar {
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.35rem;
+  border-radius: 999px;
+  border: 1px solid rgba(197, 160, 89, 0.28);
+  background: rgba(12, 12, 14, 0.82);
+  backdrop-filter: blur(14px);
+}
+
+.aurelius-view-pill {
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #b8b1a7;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.aurelius-view-pill:hover {
+  color: #f5ead6;
+  border-color: rgba(197, 160, 89, 0.35);
+}
+
+.aurelius-view-pill.is-active {
+  background: #c5a059;
+  color: #0b0a09;
+  border-color: #c5a059;
+}
+
+.aurelius-mini-util {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.65rem;
+  border-radius: 0.35rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(14, 14, 16, 0.85);
+  color: #cbc4b9;
+  font-size: 0.66rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.aurelius-mini-util:hover {
+  border-color: #c5a059;
+  color: #f5ead6;
+}
+
 

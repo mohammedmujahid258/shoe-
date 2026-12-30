@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Star } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Star } from "lucide-react";
+import { findStoryByTitle } from "../data/productStories.js";
 
 const POPULAR_ITEMS = [
   {
@@ -67,7 +68,7 @@ const POPULAR_ITEMS = [
   },
 ];
 
-export default function PopularProducts({ onAddItem }) {
+export default function PopularProducts({ onAddItem, onOpenStory }) {
   const trackRef = useRef(null);
   const [activeDot, setActiveDot] = useState(0);
 
@@ -143,13 +144,25 @@ export default function PopularProducts({ onAddItem }) {
         >
           {POPULAR_ITEMS.map((item) => (
             <article key={item.id} className={`popular-card${item.featured ? " is-featured" : ""}`}>
-              <div className="popular-img-wrap">
+              <button
+                type="button"
+                className="popular-img-wrap"
+                onClick={() => onOpenStory?.(findStoryByTitle(item.title))}
+                aria-label={`Read the story of ${item.title}`}
+                style={{ border: 0, padding: 0, cursor: "pointer", width: "100%" }}
+              >
                 <img src={item.image} alt={item.title} loading="lazy" />
-              </div>
+              </button>
 
               <div className="popular-card-body">
                 <span className="popular-badge">{item.badge}</span>
-                <h3 className="popular-card-title">{item.title}</h3>
+                <h3
+                  className="popular-card-title"
+                  onClick={() => onOpenStory?.(findStoryByTitle(item.title))}
+                  style={{ cursor: "pointer" }}
+                >
+                  {item.title}
+                </h3>
                 <p className="popular-card-sub">{item.subtitle}</p>
                 <p className="popular-card-specs">{item.specs}</p>
 
@@ -170,6 +183,15 @@ export default function PopularProducts({ onAddItem }) {
                 <button
                   type="button"
                   className="popular-cta-btn"
+                  onClick={() => onOpenStory?.(findStoryByTitle(item.title))}
+                  style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "0.4rem" }}
+                >
+                  <BookOpen size={12} aria-hidden="true" />
+                  <span>READ STORY →</span>
+                </button>
+                <button
+                  type="button"
+                  className="popular-cta-btn"
                   onClick={() =>
                     onAddItem({
                       id: item.id,
@@ -180,7 +202,7 @@ export default function PopularProducts({ onAddItem }) {
                     })
                   }
                 >
-                  EXPLORE COLLECTION →
+                  ADD TO BAG →
                 </button>
               </div>
             </article>

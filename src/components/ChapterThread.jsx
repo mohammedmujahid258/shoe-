@@ -5,7 +5,7 @@ const CHAPTERS = [
   { id: "hero", num: "01", label: "Hero" },
   { id: "anatomy", num: "02", label: "Anatomy" },
   { id: "aurelius", num: "03", label: "Aurelius" },
-  { id: "journey", num: "04", label: "Journey" },
+  { id: "webgl-viewer", num: "04", label: "3D Viewer" },
   { id: "collection", num: "05", label: "Collection" },
   { id: "atelier", num: "06", label: "Atelier" },
 ];

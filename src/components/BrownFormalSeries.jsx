@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { findStoryByTitle } from "../data/productStories.js";
 
 const SERIES_ITEMS = [
   { num: "01", title: "THE OXFORD", color: "COGNAC", price: 365, img: "/images/pop-oxford.jpg" },
@@ -10,7 +11,7 @@ const SERIES_ITEMS = [
   { num: "06", title: "THE CHELSEA", color: "MAHOGANY", price: 440, img: "/images/collection-oxford04.jpg" },
 ];
 
-export default function BrownFormalSeries({ onAddItem }) {
+export default function BrownFormalSeries({ onAddItem, onOpenStory }) {
   const [activeNum, setActiveNum] = useState("01");
   const activeItem = SERIES_ITEMS.find((i) => i.num === activeNum) || SERIES_ITEMS[0];
 
@@ -99,7 +100,15 @@ export default function BrownFormalSeries({ onAddItem }) {
         </div>
 
         {/* Quick Action for Selected Silhouette */}
-        <div style={{ display: "flex", justifyContent: "center" }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "0.85rem", justifyContent: "center" }}>
+          <button
+            type="button"
+            className="btn-ghost"
+            style={{ borderRadius: "0.25rem" }}
+            onClick={() => onOpenStory?.(findStoryByTitle(activeItem.title))}
+          >
+            READ {activeItem.title} STORY →
+          </button>
           <button
             type="button"
             className="aurelius-cta"

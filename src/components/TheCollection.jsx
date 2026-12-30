@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Check, RotateCw, ShieldCheck, ShoppingBag, Star, Truck } from "lucide-react";
+import { findStoryByTitle } from "../data/productStories.js";
 
 const FINISHES = [
   { id: "espresso", label: "Espresso Calf", hex: "#3d2317", filter: "none" },
@@ -18,7 +19,7 @@ const cardVariants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
 };
 
-export default function TheCollection({ onAddItem, onSelectSpec }) {
+export default function TheCollection({ onAddItem, onSelectSpec, onOpenStory }) {
   const [finishId, setFinishId] = useState("espresso");
   const [c1Size, setC1Size] = useState("UK 8");
   const [c2Size, setC2Size] = useState("US 9");
@@ -111,7 +112,11 @@ export default function TheCollection({ onAddItem, onSelectSpec }) {
         >
           {/* CARD 1: Finish Swatch & Quick-Size Card */}
           <motion.article variants={cardVariants} whileHover={{ y: -6 }} onMouseMove={handleCardMove} className="collection-card spotlight-card">
-            <div className="collection-img-wrap">
+            <div
+              className="collection-img-wrap"
+              onClick={() => onOpenStory?.(findStoryByTitle("oxford"))}
+              style={{ cursor: "pointer" }}
+            >
               <img
                 src="/images/collection-kensington.jpg"
                 alt={`The Kensington Cap-Toe Oxford in ${activeFinish.label}`}
@@ -242,7 +247,11 @@ export default function TheCollection({ onAddItem, onSelectSpec }) {
 
           {/* CARD 2: Curated Bundle Card */}
           <motion.article variants={cardVariants} whileHover={{ y: -6 }} onMouseMove={handleCardMove} className="collection-card spotlight-card">
-            <div className="collection-img-wrap">
+            <div
+              className="collection-img-wrap"
+              onClick={() => onOpenStory?.(findStoryByTitle("diplomat"))}
+              style={{ cursor: "pointer" }}
+            >
               <img
                 src="/images/collection-diplomat.jpg"
                 alt="The Diplomat Bundle — Oxford shoe, full-grain belt, and cedar shoe trees"
@@ -319,7 +328,11 @@ export default function TheCollection({ onAddItem, onSelectSpec }) {
 
           {/* CARD 3: Limited Batch Collector Card */}
           <motion.article variants={cardVariants} whileHover={{ y: -6 }} onMouseMove={handleCardMove} className="collection-card spotlight-card">
-            <div className="collection-img-wrap">
+            <div
+              className="collection-img-wrap"
+              onClick={() => onOpenStory?.(findStoryByTitle("oxford"))}
+              style={{ cursor: "pointer" }}
+            >
               <img src="/images/collection-oxford04.jpg" alt="The Oxford No. 04 Limited Edition" />
               <span className="collection-pill-solid" style={{ top: "0.85rem", left: "0.85rem" }}>
                 BATCH NO. 04 • ONLY 7 PAIRS LEFT
@@ -396,7 +409,11 @@ export default function TheCollection({ onAddItem, onSelectSpec }) {
 
           {/* CARD 4: Fit Confidence & Try-On Card */}
           <motion.article variants={cardVariants} whileHover={{ y: -6 }} onMouseMove={handleCardMove} className="collection-card spotlight-card">
-            <div className="collection-img-wrap">
+            <div
+              className="collection-img-wrap"
+              onClick={() => onOpenStory?.(findStoryByTitle("oxford"))}
+              style={{ cursor: "pointer" }}
+            >
               <img
                 src="/images/collection-kensington360.jpg"
                 alt="The Kensington Oxford 360 degree view"

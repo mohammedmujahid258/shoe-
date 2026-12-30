@@ -3,21 +3,25 @@ import LoadingScreen from "./components/LoadingScreen.jsx";
 import Navbar from "./components/Navbar.jsx";
 import ChapterThread from "./components/ChapterThread.jsx";
 import Hero from "./components/Hero.jsx";
+import EditorialStory from "./components/EditorialStory.jsx";
 import AnatomyOfCraftsmanship from "./components/AnatomyOfCraftsmanship.jsx";
-import WearersJourney from "./components/WearersJourney.jsx";
 import TheCollection from "./components/TheCollection.jsx";
 import VirtualAtelier from "./components/VirtualAtelier.jsx";
 import AureliusAtelier from "./components/AureliusAtelier.jsx";
 import PopularProducts from "./components/PopularProducts.jsx";
 import Page5BespokeEdition from "./components/Page5BespokeEdition.jsx";
 import BrownFormalSeries from "./components/BrownFormalSeries.jsx";
+import WebGLModelViewer from "./components/WebGLModelViewer.jsx";
+import ProductStoryModal from "./components/ProductStoryModal.jsx";
 import CartDrawer from "./components/CartDrawer.jsx";
 import { CheckoutDialog, SearchDialog } from "./components/Dialogs.jsx";
+import { PRODUCT_STORIES } from "./data/productStories.js";
 
 export default function App() {
   const [cartItems, setCartItems] = useState([]);
   const [cartOpen, setCartOpen] = useState(false);
   const [checkoutItems, setCheckoutItems] = useState([]);
+  const [activeStory, setActiveStory] = useState(null);
   const [selectedSpec, setSelectedSpec] = useState({
     title: "Batch No. 04 Bespoke Oxford",
     finishLabel: "Espresso Calf",
@@ -67,19 +71,30 @@ export default function App() {
 
       <main>
         <Hero />
+        <EditorialStory onOpenFeaturedStory={() => setActiveStory(PRODUCT_STORIES["oxford-04"])} />
         <AnatomyOfCraftsmanship />
         <AureliusAtelier
           cartCount={cartCount}
           onOpenCart={() => setCartOpen(true)}
           onAddItem={handleAddItem}
         />
-        <PopularProducts onAddItem={handleAddItem} />
+        <PopularProducts onAddItem={handleAddItem} onOpenStory={setActiveStory} />
         <Page5BespokeEdition onAddItem={handleAddItem} />
-        <BrownFormalSeries onAddItem={handleAddItem} />
-        <WearersJourney />
-        <TheCollection onAddItem={handleAddItem} onSelectSpec={setSelectedSpec} />
+        <BrownFormalSeries onAddItem={handleAddItem} onOpenStory={setActiveStory} />
+        <WebGLModelViewer />
+        <TheCollection
+          onAddItem={handleAddItem}
+          onSelectSpec={setSelectedSpec}
+          onOpenStory={setActiveStory}
+        />
         <VirtualAtelier onReserveBatch={handleAddItem} selectedSpec={selectedSpec} />
       </main>
+
+      <ProductStoryModal
+        story={activeStory}
+        onClose={() => setActiveStory(null)}
+        onReserve={handleAddItem}
+      />
 
       <CartDrawer
         isOpen={cartOpen}
