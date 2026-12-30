@@ -12,7 +12,7 @@ import PopularProducts from "./components/PopularProducts.jsx";
 import Page5BespokeEdition from "./components/Page5BespokeEdition.jsx";
 import BrownFormalSeries from "./components/BrownFormalSeries.jsx";
 import WebGLModelViewer from "./components/WebGLModelViewer.jsx";
-import ProductStoryModal from "./components/ProductStoryModal.jsx";
+import Page2Story from "./components/Page2Story.jsx";
 import CartDrawer from "./components/CartDrawer.jsx";
 import { CheckoutDialog, SearchDialog } from "./components/Dialogs.jsx";
 import { PRODUCT_STORIES } from "./data/productStories.js";
@@ -90,7 +90,7 @@ export default function App() {
         <VirtualAtelier onReserveBatch={handleAddItem} selectedSpec={selectedSpec} />
       </main>
 
-      <ProductStoryModal
+      <Page2Story
         story={activeStory}
         onClose={() => setActiveStory(null)}
         onReserve={handleAddItem}
