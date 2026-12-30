@@ -3,6 +3,7 @@ import LoadingScreen from "./components/LoadingScreen.jsx";
 import Navbar from "./components/Navbar.jsx";
 import ChapterThread from "./components/ChapterThread.jsx";
 import Hero from "./components/Hero.jsx";
+import ManufacturingDocumentary from "./components/ManufacturingDocumentary.jsx";
 import EditorialStory from "./components/EditorialStory.jsx";
 import AnatomyOfCraftsmanship from "./components/AnatomyOfCraftsmanship.jsx";
 import TheCollection from "./components/TheCollection.jsx";
@@ -71,6 +72,7 @@ export default function App() {
 
       <main>
         <Hero />
+        <ManufacturingDocumentary />
         <EditorialStory onOpenFeaturedStory={() => setActiveStory(PRODUCT_STORIES["oxford-04"])} />
         <AnatomyOfCraftsmanship />
         <AureliusAtelier

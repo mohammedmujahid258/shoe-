@@ -3,11 +3,12 @@ import { motion, useScroll, useSpring } from "framer-motion";
 
 const CHAPTERS = [
   { id: "hero", num: "01", label: "Hero" },
-  { id: "anatomy", num: "02", label: "Anatomy" },
-  { id: "aurelius", num: "03", label: "Aurelius" },
-  { id: "webgl-viewer", num: "04", label: "3D Viewer" },
-  { id: "collection", num: "05", label: "Collection" },
-  { id: "atelier", num: "06", label: "Atelier" },
+  { id: "manufacturing", num: "02", label: "Craft Film" },
+  { id: "anatomy", num: "03", label: "Anatomy" },
+  { id: "aurelius", num: "04", label: "Aurelius" },
+  { id: "webgl-viewer", num: "05", label: "3D Viewer" },
+  { id: "collection", num: "06", label: "Collection" },
+  { id: "atelier", num: "07", label: "Atelier" },
 ];
 
 export default function ChapterThread() {

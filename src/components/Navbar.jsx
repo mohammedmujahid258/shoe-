@@ -3,6 +3,7 @@ import { Menu, Search, ShoppingBag } from "lucide-react";
 
 const NAV_ITEMS = [
   { href: "#hero", label: "Home" },
+  { href: "#manufacturing", label: "Making Of" },
   { href: "#anatomy", label: "Anatomy" },
   { href: "#aurelius", label: "The Oxford" },
   { href: "#webgl-viewer", label: "3D Viewer" },
