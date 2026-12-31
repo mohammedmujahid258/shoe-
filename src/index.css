@@ -2601,4 +2601,177 @@ h3 {
   color: #f5ead6;
 }
 
+/* ==========================================================================
+   19. Page 2 — How It's Manufactured (40/60 Editorial Split)
+   ========================================================================== */
+.mfg-split-section {
+  position: relative;
+  min-block-size: 100dvh;
+  background: #0a0908;
+  color: #f5ead6;
+  display: grid;
+  grid-template-columns: 1fr;
+  overflow: hidden;
+}
+
+@media (min-width: 960px) {
+  .mfg-split-section {
+    grid-template-columns: 42% 58%;
+    align-items: stretch;
+  }
+}
+
+.mfg-left {
+  position: relative;
+  z-index: 2;
+  padding: clamp(3.5rem, 2.5rem + 3vw, 5.5rem) clamp(1.5rem, 1rem + 3vw, 4rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2rem;
+  background: linear-gradient(90deg, #0a0908 0%, #110d0a 85%, rgba(17, 13, 10, 0.92) 100%);
+}
+
+.mfg-header {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.mfg-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  color: #d6b276;
+}
+
+.mfg-kicker-line {
+  inline-size: 4rem;
+  block-size: 1px;
+  background: rgba(214, 178, 118, 0.45);
+}
+
+.mfg-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 1.5rem + 2.4vw, 3.4rem);
+  line-height: 1.04;
+  color: #f5ead6;
+}
+
+.mfg-lead {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #b8afa4;
+  max-inline-size: 28rem;
+}
+
+.mfg-timeline {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 1.35rem;
+}
+
+.mfg-timeline::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 1.65rem;
+  inset-block: 1.65rem;
+  inline-size: 1px;
+  background: linear-gradient(to bottom, rgba(214, 178, 118, 0.7), rgba(214, 178, 118, 0.25));
+  z-index: 0;
+}
+
+.mfg-timeline-item {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.mfg-thumb-ring {
+  flex-shrink: 0;
+  inline-size: 3.35rem;
+  block-size: 3.35rem;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1.5px solid #c5a059;
+  background: #0a0908;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+}
+
+.mfg-thumb-ring img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.mfg-stage-copy h3 {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 500;
+  color: #f5ead6;
+}
+
+.mfg-stage-copy p {
+  margin: 0.2rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: #a69f95;
+}
+
+.mfg-discover-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.72rem 1.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(214, 178, 118, 0.65);
+  background: transparent;
+  color: #f5ead6;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.mfg-discover-btn:hover {
+  background: rgba(214, 178, 118, 0.14);
+  border-color: #f0d5a4;
+  transform: translateY(-2px);
+}
+
+.mfg-right {
+  position: relative;
+  min-block-size: 24rem;
+  overflow: hidden;
+  background: #0a0908;
+}
+
+.mfg-right-img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center;
+  will-change: transform;
+}
+
+.mfg-right-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #110d0a 0%, transparent 22%);
+  pointer-events: none;
+}
+
+@media (max-width: 959px) {
+  .mfg-right-scrim {
+    background: linear-gradient(to bottom, #110d0a 0%, transparent 25%);
+  }
+}
+
 
