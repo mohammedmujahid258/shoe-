@@ -7,6 +7,7 @@ import ManufacturingDocumentary from "./components/ManufacturingDocumentary.jsx"
 import ManufacturingChapters from "./components/ManufacturingChapters.jsx";
 import BrownFormalSeries from "./components/BrownFormalSeries.jsx";
 import PopularProducts from "./components/PopularProducts.jsx";
+import HeirloomFinale from "./components/HeirloomFinale.jsx";
 import ProductDetailView from "./components/ProductDetailView.jsx";
 import CartDrawer from "./components/CartDrawer.jsx";
 import { CheckoutDialog, SearchDialog } from "./components/Dialogs.jsx";
@@ -63,6 +64,21 @@ export default function App() {
         <ManufacturingChapters />
         <BrownFormalSeries onAddItem={handleAddItem} onOpenStory={(s) => setActiveProduct(s)} />
         <PopularProducts onAddItem={handleAddItem} onOpenStory={setActiveProduct} />
+        <HeirloomFinale
+          onProceedCheckout={() => {
+            if (cartItems.length === 0) {
+              handleAddItem({
+                id: "heirloom-monk-07-us8",
+                title: "THE MONK STRAP // No. 07",
+                variant: "Deep Chestnut Full-Grain • US 8",
+                price: 385,
+                image: "/images/heirloom-finale.jpg",
+              });
+            } else {
+              setCartOpen(true);
+            }
+          }}
+        />
       </main>
 
       <ProductDetailView
