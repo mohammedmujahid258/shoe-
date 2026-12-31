@@ -20,19 +20,19 @@ const CRAFT_STAGES = [
   },
   {
     num: "02",
-    indicator: "02 / 04 // CLICKING & GRADING",
+    indicator: "02 / 04 // CLICKING & LEATHER GRADING",
     category: "OUR CRAFT • STAGE 02",
     headline: "Precision in Every Cut",
-    copy: "Master cutters grade full-grain hides under raking light, aligning vamp and quarter patterns along the natural tension of the calfskin.",
+    copy: "Only the top 15% of select full-grain Tuscan calfskin is used. Every panel is hand-cut along the natural stretch of the hide to ensure zero wrinkling.",
     specs: [
-      "Center-Cut Full-Grain Calfskin",
-      "Directional Grain Alignment",
-      "Hand-Skived Seam Edges",
+      "Full-Grain Tuscan Calfskin",
+      "Hand-Clicking Knife Precision",
+      "Natural Stretch Grain Alignment",
     ],
-    techNote: "• TUSCAN TANNERY HIDES • 1.4MM CALFSKIN GRADE • ZERO STRETCH DEFECTS",
+    techNote: "• 100% VEGETABLE-TANNED • ZERO-FLAW SELECTION • HAND-GRADED",
     nextLabel: "NEXT: 03 GOODYEAR WELTING →",
-    image: "/images/aurelius-craft-macro.jpg",
-    alt: "Precision cut leather panels with brogue perforations",
+    image: "/images/stage-clicking-cutting.jpg",
+    alt: "Master artisan hand-cutting full-grain Tuscan calfskin leather with a clicking knife",
   },
   {
     num: "03",
@@ -142,7 +142,19 @@ export default function ManufacturingStages() {
             >
               {stage.indicator}
             </span>
-            <span style={{ inlineSize: "1.8rem", blockSize: "2px", background: "#c5a059" }} aria-hidden="true" />
+            <div style={{ display: "flex", gap: "0.35rem" }} aria-hidden="true">
+              {CRAFT_STAGES.map((s, idx) => (
+                <span
+                  key={s.num}
+                  style={{
+                    inlineSize: "1.8rem",
+                    blockSize: "2px",
+                    background: idx <= stageIdx ? "#c5a059" : "rgba(255, 255, 255, 0.16)",
+                    transition: "background-color 0.25s ease",
+                  }}
+                />
+              ))}
+            </div>
           </div>
 
           {/* Interactive Stage Step Pills */}
