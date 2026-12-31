@@ -3,6 +3,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion } from "framer-motion";
 import { ArrowDown, ArrowUp } from "lucide-react";
+import GoldSilkLines from "./GoldSilkLines.jsx";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -85,21 +86,24 @@ export default function ManufacturingChapters() {
   }, []);
 
   return (
-    <div ref={rootRef} style={{ background: "#060607", color: "#f5ead6" }}>
+    <div ref={rootRef} style={{ background: "#000000", color: "#f5ead6" }}>
       {/* PAGE 2 — 01 LAST SCULPTING & SHAPING */}
       <section
         id="stage-01"
         aria-labelledby="stage-01-title"
         style={{
+          position: "relative",
           minBlockSize: "100dvh",
           display: "grid",
           alignItems: "center",
           paddingBlock: "clamp(5rem, 3.5rem + 4vw, 7rem)",
-          background: "linear-gradient(180deg, #070708 0%, #0e0b09 100%)",
-          borderTop: "1px solid rgba(197, 160, 89, 0.22)",
+          background: "#000000",
+          borderTop: "1px solid rgba(197, 160, 89, 0.16)",
+          overflow: "hidden",
         }}
       >
-        <div className="container" style={{ display: "grid", gap: "2.5rem" }}>
+        <GoldSilkLines variant="a" />
+        <div className="container" style={{ position: "relative", zIndex: 2, display: "grid", gap: "2.5rem" }}>
           <ManufacturingProgressBar activeNum="01" />
 
           <div
@@ -177,15 +181,18 @@ export default function ManufacturingChapters() {
         id="stage-02"
         aria-labelledby="stage-02-title"
         style={{
+          position: "relative",
           minBlockSize: "100dvh",
           display: "grid",
           alignItems: "center",
           paddingBlock: "clamp(5rem, 3.5rem + 4vw, 7rem)",
-          background: "linear-gradient(180deg, #0e0b09 0%, #090808 100%)",
-          borderTop: "1px solid rgba(197, 160, 89, 0.18)",
+          background: "#000000",
+          borderTop: "1px solid rgba(197, 160, 89, 0.14)",
+          overflow: "hidden",
         }}
       >
-        <div className="container" style={{ display: "grid", gap: "2.5rem" }}>
+        <GoldSilkLines variant="b" />
+        <div className="container" style={{ position: "relative", zIndex: 2, display: "grid", gap: "2.5rem" }}>
           <ManufacturingProgressBar activeNum="02" />
 
           <div
@@ -264,15 +271,18 @@ export default function ManufacturingChapters() {
         id="stage-03"
         aria-labelledby="stage-03-title"
         style={{
+          position: "relative",
           minBlockSize: "100dvh",
           display: "grid",
           alignItems: "center",
           paddingBlock: "clamp(5rem, 3.5rem + 4vw, 7rem)",
-          background: "linear-gradient(180deg, #090808 0%, #120d0a 100%)",
-          borderTop: "1px solid rgba(197, 160, 89, 0.18)",
+          background: "#000000",
+          borderTop: "1px solid rgba(197, 160, 89, 0.14)",
+          overflow: "hidden",
         }}
       >
-        <div className="container" style={{ display: "grid", gap: "2.5rem" }}>
+        <GoldSilkLines variant="c" />
+        <div className="container" style={{ position: "relative", zIndex: 2, display: "grid", gap: "2.5rem" }}>
           <ManufacturingProgressBar activeNum="03" />
 
           <div
@@ -361,15 +371,18 @@ export default function ManufacturingChapters() {
         id="stage-04"
         aria-labelledby="stage-04-title"
         style={{
+          position: "relative",
           minBlockSize: "100dvh",
           display: "grid",
           alignItems: "center",
           paddingBlock: "clamp(5rem, 3.5rem + 4vw, 7rem) 3rem",
-          background: "linear-gradient(180deg, #120d0a 0%, #050506 100%)",
-          borderTop: "1px solid rgba(197, 160, 89, 0.18)",
+          background: "#000000",
+          borderTop: "1px solid rgba(197, 160, 89, 0.14)",
+          overflow: "hidden",
         }}
       >
-        <div className="container" style={{ display: "grid", gap: "2.5rem" }}>
+        <GoldSilkLines variant="d" />
+        <div className="container" style={{ position: "relative", zIndex: 2, display: "grid", gap: "2.5rem" }}>
           <ManufacturingProgressBar activeNum="04" />
 
           <div
