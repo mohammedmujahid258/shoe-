@@ -65,7 +65,7 @@ const CRAFT_STAGES = [
     techNote: "• HAND-BURNISHED FINISH • CARNAUBA WAX • 120 HOURS TOTAL • BATCH COMPLETED",
     nextLabel: "COMPLETE: EXPLORE THE OXFORD // No. 04 →",
     prevLabel: "← PREV: 03 GOODYEAR WELTING & STITCHING",
-    image: "/images/atelier-cobbler.jpg",
+    image: "/images/stage-patina-finishing.jpg",
     alt: "Craftsman hands polishing and burnishing dark brown leather Oxford shoe",
   },
 ];

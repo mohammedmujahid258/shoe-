@@ -1,10 +1,10 @@
 import { motion } from "framer-motion";
 
 const SPECS = [
-  "360° Lock-Stitched Goodyear Welt Construction",
-  "Natural Cork Midsole Cushioning & Molding Layer",
-  "Tempered Steel Shank Structural Arch Support",
-  "Heavy Waxed Linen Thread & Lock-Stitched Sole",
+  "Multi-Layer Hand-Applied Patina Dyeing",
+  "Natural Carnauba & Beeswax Protection Seal",
+  "Mirror-Gloss Burnished Toe Cap & Counter",
+  "120-Hour Hand-Crafted Masterpiece Completion",
 ];
 
 export default function Page5MasterAssembly() {
@@ -39,7 +39,7 @@ export default function Page5MasterAssembly() {
               color: "#d4cec4",
             }}
           >
-            03 / 04 // GOODYEAR WELTING &amp; STITCHING
+            PAGE 04 / 04 // HAND-BURNISHING &amp; FINISHING
           </span>
 
           <div style={{ display: "flex", gap: "0.45rem" }} aria-hidden="true">
@@ -49,7 +49,7 @@ export default function Page5MasterAssembly() {
                 style={{
                   inlineSize: "2.4rem",
                   blockSize: "2px",
-                  background: step === 3 ? "#c5a059" : "rgba(255, 255, 255, 0.16)",
+                  background: step === 4 ? "#c5a059" : "rgba(255, 255, 255, 0.16)",
                 }}
               />
             ))}
@@ -84,7 +84,7 @@ export default function Page5MasterAssembly() {
               color: "#c5a059",
             }}
           >
-            OUR CRAFT • STAGE 03 / 04
+            OUR CRAFT • STAGE 04 / 04 • FINAL PAGE
           </span>
 
           <h2
@@ -96,12 +96,12 @@ export default function Page5MasterAssembly() {
               color: "#f5ead6",
             }}
           >
-            The Master Assembly
+            The Art of the Patina
           </h2>
 
           <p style={{ margin: 0, color: "#d4cec4", fontSize: "0.98rem", lineHeight: 1.68, maxWidth: "34rem" }}>
-            A continuous 360° lock-stitch Goodyear welt joining upper, insole, and outsole with natural cork filling
-            and a tempered steel shank for lifelong resolability.
+            The defining final stage where artisan hands apply layered spirit dyes, natural oils, and carnauba wax to
+            create a deep, lustrous cognac-to-espresso liquid patina.
           </p>
 
           <ul style={{ width: "100%", maxWidth: "34rem", margin: 0, padding: 0, listStyle: "none" }}>
@@ -136,12 +136,12 @@ export default function Page5MasterAssembly() {
               lineHeight: 1.6,
             }}
           >
-            • 160-STEP BENCH ASSEMBLY • LIFETIME RESOLABLE • HAND-LASTED • MARCHIGIANA ATELIER
+            • HAND-BURNISHED FINISH • CARNAUBA WAX • 120 HOURS TOTAL • BATCH COMPLETED
           </p>
 
           <div style={{ display: "grid", gap: "0.65rem", justifyItems: "start", marginTop: "0.25rem" }}>
-            <a href="#bespoke-edition" className="mfg-discover-btn">
-              <span>NEXT: 04 HAND-BURNISHING &amp; FINISHING →</span>
+            <a href="#aurelius" className="aurelius-cta" style={{ textDecoration: "none" }}>
+              COMPLETE: EXPLORE THE OXFORD // No. 04 →
             </a>
             <a
               href="#craft-stages"
@@ -152,12 +152,12 @@ export default function Page5MasterAssembly() {
                 color: "#a69f95",
               }}
             >
-              ← PREV: 02 CLICKING &amp; GRADING
+              ← PREV: 03 GOODYEAR WELTING &amp; STITCHING
             </a>
           </div>
         </motion.div>
 
-        {/* Right Column: Vintage Stitching Machine Workshop Photo */}
+        {/* Right Column: Hand-Burnishing Workshop Photo */}
         <div
           style={{
             padding: "0.65rem",
@@ -166,8 +166,8 @@ export default function Page5MasterAssembly() {
           }}
         >
           <img
-            src="/images/stage-master-assembly.jpg"
-            alt="Master shoemaker stitching a cognac Oxford shoe on a vintage Goodyear welt machine"
+            src="/images/stage-patina-finishing.jpg"
+            alt="Master cobbler hand-burnishing a cognac Oxford shoe with carnauba wax and cloth"
             loading="lazy"
             style={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover", display: "block" }}
           />
@@ -191,7 +191,7 @@ export default function Page5MasterAssembly() {
           }}
         >
           <span>THE VALOR ATELIER • BENCH-MADE IN ITALY</span>
-          <span>STAGE 03: GOODYEAR WELTING • 120 HOURS TOTAL BUILD TIME • BATCH NO. 047</span>
+          <span>STAGE 04: HAND-BURNISHING &amp; FINISHING • 120 HOURS TOTAL BUILD TIME • BATCH NO. 047 COMPLETED</span>
         </div>
       </div>
     </section>
