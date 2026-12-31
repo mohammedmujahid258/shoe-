@@ -52,17 +52,19 @@ const CRAFT_STAGES = [
   },
   {
     num: "04",
-    indicator: "04 / 04 // PATINA & FINISHING",
-    category: "OUR CRAFT • STAGE 04",
-    headline: "Luster by Hand",
-    copy: "Artisans burnish the toe and heel counter with layered carnauba waxes and natural pigments, creating deep cognac-to-espresso depth.",
+    indicator: "PAGE 04 / 04 // HAND-BURNISHING & FINISHING",
+    category: "OUR CRAFT • STAGE 04 / 04 • FINAL PAGE",
+    headline: "The Art of the Patina",
+    copy: "The defining final stage where artisan hands apply layered spirit dyes, natural oils, and carnauba wax to create a deep, lustrous cognac-to-espresso liquid patina.",
     specs: [
-      "120-Step Hand-Finishing Ritual",
-      "Layered Carnauba & Beeswax Polish",
-      "48-Hour Bench Quality Inspection",
+      "Multi-Layer Hand-Applied Patina Dyeing",
+      "Natural Carnauba & Beeswax Protection Seal",
+      "Mirror-Gloss Burnished Toe Cap & Counter",
+      "120-Hour Hand-Crafted Masterpiece Completion",
     ],
-    techNote: "• HAND-BURNISHED PATINA • BEVELED WAIST EDGE • SIGNED BY MASTER COBBLER",
-    nextLabel: "REPLAY: 01 LAST SCULPTING →",
+    techNote: "• HAND-BURNISHED FINISH • CARNAUBA WAX • 120 HOURS TOTAL • BATCH COMPLETED",
+    nextLabel: "COMPLETE: EXPLORE THE OXFORD // No. 04 →",
+    prevLabel: "← PREV: 03 GOODYEAR WELTING & STITCHING",
     image: "/images/atelier-cobbler.jpg",
     alt: "Craftsman hands polishing and burnishing dark brown leather Oxford shoe",
   },
@@ -260,14 +262,38 @@ export default function ManufacturingStages() {
               {stage.techNote}
             </p>
 
-            <button
-              type="button"
-              onClick={handleNext}
-              className="mfg-discover-btn"
-              style={{ marginTop: "0.35rem" }}
-            >
-              {stage.nextLabel}
-            </button>
+            {stageIdx === CRAFT_STAGES.length - 1 ? (
+              <div style={{ display: "grid", gap: "0.75rem", justifyItems: "start", marginTop: "0.35rem" }}>
+                <a href="#aurelius" className="aurelius-cta" style={{ textDecoration: "none" }}>
+                  {stage.nextLabel}
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setStageIdx(2)}
+                  style={{
+                    border: 0,
+                    background: "transparent",
+                    padding: 0,
+                    color: "#a69f95",
+                    fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
+                    fontSize: "0.68rem",
+                    letterSpacing: "0.14em",
+                    cursor: "pointer",
+                  }}
+                >
+                  {stage.prevLabel}
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={handleNext}
+                className="mfg-discover-btn"
+                style={{ marginTop: "0.35rem" }}
+              >
+                {stage.nextLabel}
+              </button>
+            )}
           </motion.div>
         </AnimatePresence>
 
