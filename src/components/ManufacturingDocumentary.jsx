@@ -132,7 +132,7 @@ export default function ManufacturingDocumentary() {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6, delay: 0.25 }}
         >
-          <a href="#craft-stages" className="mfg-discover-btn">
+          <a href="#stage-01" className="mfg-discover-btn">
             <span>Discover the Process</span>
             <ArrowRight size={15} aria-hidden="true" />
           </a>

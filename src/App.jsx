@@ -3,6 +3,7 @@ import LoadingScreen from "./components/LoadingScreen.jsx";
 import Navbar from "./components/Navbar.jsx";
 import ChapterThread from "./components/ChapterThread.jsx";
 import Hero from "./components/Hero.jsx";
+import ManufacturingDocumentary from "./components/ManufacturingDocumentary.jsx";
 import ManufacturingChapters from "./components/ManufacturingChapters.jsx";
 import CartDrawer from "./components/CartDrawer.jsx";
 import { CheckoutDialog, SearchDialog } from "./components/Dialogs.jsx";
@@ -43,6 +44,7 @@ export default function App() {
 
       <main>
         <Hero />
+        <ManufacturingDocumentary />
         <ManufacturingChapters />
       </main>
 
