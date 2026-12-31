@@ -71,7 +71,7 @@ const CRAFT_STAGES = [
 ];
 
 export default function ManufacturingStages() {
-  const [stageIdx, setStageIdx] = useState(0);
+  const [stageIdx, setStageIdx] = useState(1);
   const stage = CRAFT_STAGES[stageIdx];
 
   const handleNext = () => {

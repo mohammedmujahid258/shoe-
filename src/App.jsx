@@ -74,8 +74,8 @@ export default function App() {
       <main>
         <Hero />
         <ManufacturingDocumentary />
-        <ManufacturingStages />
         <EditorialStory onOpenFeaturedStory={() => setActiveStory(PRODUCT_STORIES["oxford-04"])} />
+        <ManufacturingStages />
         <AnatomyOfCraftsmanship />
         <AureliusAtelier
           cartCount={cartCount}
