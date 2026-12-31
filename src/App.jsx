@@ -7,6 +7,7 @@ import ManufacturingDocumentary from "./components/ManufacturingDocumentary.jsx"
 import ManufacturingChapters from "./components/ManufacturingChapters.jsx";
 import BrownFormalSeries from "./components/BrownFormalSeries.jsx";
 import PopularProducts from "./components/PopularProducts.jsx";
+import ProductDetailView from "./components/ProductDetailView.jsx";
 import CartDrawer from "./components/CartDrawer.jsx";
 import { CheckoutDialog, SearchDialog } from "./components/Dialogs.jsx";
 
@@ -14,6 +15,7 @@ export default function App() {
   const [cartItems, setCartItems] = useState([]);
   const [cartOpen, setCartOpen] = useState(false);
   const [checkoutItems, setCheckoutItems] = useState([]);
+  const [activeProduct, setActiveProduct] = useState(null);
 
   const searchDialogRef = useRef(null);
   const checkoutDialogRef = useRef(null);
@@ -59,9 +61,15 @@ export default function App() {
         <Hero />
         <ManufacturingDocumentary />
         <ManufacturingChapters />
-        <BrownFormalSeries onAddItem={handleAddItem} />
-        <PopularProducts onAddItem={handleAddItem} />
+        <BrownFormalSeries onAddItem={handleAddItem} onOpenStory={(s) => setActiveProduct(s)} />
+        <PopularProducts onAddItem={handleAddItem} onOpenStory={setActiveProduct} />
       </main>
+
+      <ProductDetailView
+        product={activeProduct}
+        onClose={() => setActiveProduct(null)}
+        onAddItem={handleAddItem}
+      />
 
       <CartDrawer
         isOpen={cartOpen}

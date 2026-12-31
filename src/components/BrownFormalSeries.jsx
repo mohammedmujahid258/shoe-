@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { findStoryByTitle } from "../data/productStories.js";
+import { resolveDetailProduct } from "./ProductDetailView.jsx";
 
 const SERIES_ITEMS = [
   { num: "01", title: "THE OXFORD", color: "COGNAC", price: 365, img: "/images/pop-oxford.jpg" },
@@ -105,7 +105,7 @@ export default function BrownFormalSeries({ onAddItem, onOpenStory }) {
             type="button"
             className="btn-ghost"
             style={{ borderRadius: "0.25rem" }}
-            onClick={() => onOpenStory?.(findStoryByTitle(activeItem.title))}
+            onClick={() => onOpenStory?.(resolveDetailProduct(activeItem))}
           >
             READ {activeItem.title} STORY →
           </button>
