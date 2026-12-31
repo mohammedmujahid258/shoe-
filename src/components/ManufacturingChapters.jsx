@@ -1,7 +1,6 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { motion } from "framer-motion";
 import { ArrowDown, ArrowUp } from "lucide-react";
 import GoldSilkLines from "./GoldSilkLines.jsx";
 
@@ -63,23 +62,177 @@ export default function ManufacturingChapters() {
     if (prefersReduced) return undefined;
 
     const ctx = gsap.context(() => {
-      gsap.utils.toArray(".mfg-parallax-img").forEach((img) => {
+      // 1. Scroll-linked chapter-to-chapter entrance & exit
+      gsap.utils.toArray(".mfg-chapter").forEach((section) => {
+        const stage = section.querySelector(".mfg-chapter-stage");
+        if (!stage) return;
+
         gsap.fromTo(
-          img,
-          { scale: 1.08, y: -14 },
+          stage,
+          { y: 40, opacity: 0.25 },
           {
-            scale: 1.0,
-            y: 14,
-            ease: "none",
+            y: 0,
+            opacity: 1,
+            ease: "power2.out",
             scrollTrigger: {
-              trigger: img.closest("section"),
-              start: "top bottom",
-              end: "bottom top",
-              scrub: true,
+              trigger: section,
+              start: "top 92%",
+              end: "top 32%",
+              scrub: 0.85,
             },
           }
         );
+
+        gsap.fromTo(
+          stage,
+          { y: 0, opacity: 1, scale: 1 },
+          {
+            y: -44,
+            opacity: 0.28,
+            scale: 0.97,
+            ease: "power1.in",
+            scrollTrigger: {
+              trigger: section,
+              start: "bottom 55%",
+              end: "bottom top",
+              scrub: 0.85,
+            },
+          }
+        );
+
+        // Staggered Text Animations (Heading from left, Description, Specs)
+        const heading = section.querySelector(".mfg-ch-heading");
+        const desc = section.querySelector(".mfg-ch-desc");
+        const specs = section.querySelectorAll(".mfg-ch-spec");
+
+        if (heading) {
+          gsap.from(heading, {
+            x: -36,
+            opacity: 0,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: section,
+              start: "top 78%",
+              end: "top 38%",
+              scrub: 0.7,
+            },
+          });
+        }
+
+        if (desc) {
+          gsap.from(desc, {
+            y: 22,
+            opacity: 0,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: section,
+              start: "top 72%",
+              end: "top 32%",
+              scrub: 0.75,
+            },
+          });
+        }
+
+        if (specs.length) {
+          gsap.from(specs, {
+            x: -18,
+            opacity: 0,
+            stagger: 0.14,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: section,
+              start: "top 68%",
+              end: "top 25%",
+              scrub: 0.8,
+            },
+          });
+        }
       });
+
+      // 2. Page 2 (#stage-01): Circular mask reveal from wooden last + subtle zoom
+      gsap.fromTo(
+        ".mfg-img-stage1",
+        { clipPath: "circle(22% at 58% 60%)", scale: 1.18 },
+        {
+          clipPath: "circle(85% at 50% 50%)",
+          scale: 1.02,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: "#stage-01",
+            start: "top 85%",
+            end: "center center",
+            scrub: 0.9,
+          },
+        }
+      );
+
+      // 3. Page 3 (#stage-02): Horizontal clip reveal + slow zoom toward leather texture
+      gsap.fromTo(
+        ".mfg-img-stage2",
+        { clipPath: "inset(0 100% 0 0)", scale: 1.0, y: -12 },
+        {
+          clipPath: "inset(0 0% 0 0)",
+          scale: 1.1,
+          y: 12,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: "#stage-02",
+            start: "top 85%",
+            end: "center center",
+            scrub: 0.9,
+          },
+        }
+      );
+
+      // 4. Page 4 (#stage-03): Bottom-up reveal + layered depth + camera move to stitching
+      gsap.fromTo(
+        ".mfg-img-stage3",
+        { clipPath: "inset(100% 0 0 0)", scale: 1.0 },
+        {
+          clipPath: "inset(0% 0 0 0)",
+          scale: 1.12,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: "#stage-03",
+            start: "top 85%",
+            end: "center center",
+            scrub: 0.9,
+          },
+        }
+      );
+
+      gsap.fromTo(
+        ".mfg-depth-layer",
+        { y: 28, opacity: 0.3 },
+        {
+          y: -8,
+          opacity: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: "#stage-03",
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true,
+          },
+        }
+      );
+
+      // 5. Page 5 (#stage-04): Slow cinematic zoom-out + warm reflection reveal
+      gsap.fromTo(
+        ".mfg-img-stage4",
+        { scale: 1.22, opacity: 0.35 },
+        {
+          scale: 1.0,
+          opacity: 1,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: "#stage-04",
+            start: "top 85%",
+            end: "center center",
+            scrub: 1.0,
+          },
+        }
+      );
     }, rootRef);
 
     return () => ctx.revert();
@@ -90,6 +243,7 @@ export default function ManufacturingChapters() {
       {/* PAGE 2 — 01 LAST SCULPTING & SHAPING */}
       <section
         id="stage-01"
+        className="mfg-chapter"
         aria-labelledby="stage-01-title"
         style={{
           position: "relative",
@@ -103,7 +257,7 @@ export default function ManufacturingChapters() {
         }}
       >
         <GoldSilkLines variant="a" />
-        <div className="container" style={{ position: "relative", zIndex: 2, display: "grid", gap: "2.5rem" }}>
+        <div className="container mfg-chapter-stage" style={{ position: "relative", zIndex: 2, display: "grid", gap: "2.5rem", willChange: "transform, opacity" }}>
           <ManufacturingProgressBar activeNum="01" />
 
           <div
@@ -114,21 +268,16 @@ export default function ManufacturingChapters() {
               alignItems: "center",
             }}
           >
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-              style={{ display: "grid", gap: "1.2rem", justifyItems: "start" }}
-            >
+            <div style={{ display: "grid", gap: "1.2rem", justifyItems: "start" }}>
               <span className="section-index">01 / 04 // LAST SCULPTING &amp; SHAPING</span>
               <h2
                 id="stage-01-title"
+                className="mfg-ch-heading"
                 style={{ fontFamily: "var(--font-serif)", fontSize: "clamp(2.2rem, 1.5rem + 2.8vw, 3.8rem)", lineHeight: 1.04 }}
               >
                 The Foundation of Fit
               </h2>
-              <p style={{ margin: 0, color: "#d4cec4", fontSize: "0.98rem", lineHeight: 1.7 }}>
+              <p className="mfg-ch-desc" style={{ margin: 0, color: "#d4cec4", fontSize: "0.98rem", lineHeight: 1.7 }}>
                 Every pair begins with anatomical last creation—hand-sculpted beechwood blocks shaped for custom arch
                 support, balanced high-instep proportioning, and a refined almond cap-toe contour.
               </p>
@@ -142,6 +291,7 @@ export default function ManufacturingChapters() {
                 ].map((spec) => (
                   <li
                     key={spec}
+                    className="mfg-ch-spec"
                     style={{
                       display: "flex",
                       alignItems: "center",
@@ -162,23 +312,24 @@ export default function ManufacturingChapters() {
                 <span>NEXT: 02 LEATHER GRADING</span>
                 <ArrowDown size={14} aria-hidden="true" />
               </a>
-            </motion.div>
+            </div>
 
             <div style={{ padding: "0.65rem", border: "1px solid rgba(197, 160, 89, 0.35)", background: "#050506", overflow: "hidden" }}>
               <img
                 src="/images/stage-last-carving.jpg"
                 alt="Master craftsman carving a wooden shoe last with chisel and wood shavings"
-                className="mfg-parallax-img"
-                style={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover", display: "block" }}
+                className="mfg-img-stage1"
+                style={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover", display: "block", willChange: "transform, clip-path" }}
               />
             </div>
           </div>
         </div>
       </section>
 
-      {/* PAGE 3 — 02 CLICKING & LEATHER GRADING (Reversed Composition) */}
+      {/* PAGE 3 — 02 CLICKING & LEATHER GRADING */}
       <section
         id="stage-02"
+        className="mfg-chapter"
         aria-labelledby="stage-02-title"
         style={{
           position: "relative",
@@ -192,7 +343,7 @@ export default function ManufacturingChapters() {
         }}
       >
         <GoldSilkLines variant="b" />
-        <div className="container" style={{ position: "relative", zIndex: 2, display: "grid", gap: "2.5rem" }}>
+        <div className="container mfg-chapter-stage" style={{ position: "relative", zIndex: 2, display: "grid", gap: "2.5rem", willChange: "transform, opacity" }}>
           <ManufacturingProgressBar activeNum="02" />
 
           <div
@@ -207,27 +358,22 @@ export default function ManufacturingChapters() {
               <img
                 src="/images/stage-clicking-cutting.jpg"
                 alt="Master cutter grading and hand-clicking full-grain Tuscan calfskin leather"
-                className="mfg-parallax-img"
+                className="mfg-img-stage2"
                 loading="lazy"
-                style={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover", display: "block" }}
+                style={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover", display: "block", willChange: "transform, clip-path" }}
               />
             </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-              style={{ display: "grid", gap: "1.2rem", justifyItems: "start" }}
-            >
+            <div style={{ display: "grid", gap: "1.2rem", justifyItems: "start" }}>
               <span className="section-index">02 / 04 // CLICKING &amp; LEATHER GRADING</span>
               <h2
                 id="stage-02-title"
+                className="mfg-ch-heading"
                 style={{ fontFamily: "var(--font-serif)", fontSize: "clamp(2.2rem, 1.5rem + 2.8vw, 3.8rem)", lineHeight: 1.04 }}
               >
                 Precision in Every Cut
               </h2>
-              <p style={{ margin: 0, color: "#d4cec4", fontSize: "0.98rem", lineHeight: 1.7 }}>
+              <p className="mfg-ch-desc" style={{ margin: 0, color: "#d4cec4", fontSize: "0.98rem", lineHeight: 1.7 }}>
                 Only the top 15% of select Tuscan full-grain calfskin passes inspection. Every panel is hand-clicked
                 along the natural stretch of the hide for zero-flaw uniformity and clean flexing.
               </p>
@@ -241,6 +387,7 @@ export default function ManufacturingChapters() {
                 ].map((spec) => (
                   <li
                     key={spec}
+                    className="mfg-ch-spec"
                     style={{
                       display: "flex",
                       alignItems: "center",
@@ -261,14 +408,15 @@ export default function ManufacturingChapters() {
                 <span>NEXT: 03 GOODYEAR WELT</span>
                 <ArrowDown size={14} aria-hidden="true" />
               </a>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* PAGE 4 — 03 GOODYEAR WELT & CORK FILLING (Atmospheric Split + Blueprint) */}
+      {/* PAGE 4 — 03 GOODYEAR WELT & CORK FILLING */}
       <section
         id="stage-03"
+        className="mfg-chapter"
         aria-labelledby="stage-03-title"
         style={{
           position: "relative",
@@ -282,7 +430,7 @@ export default function ManufacturingChapters() {
         }}
       >
         <GoldSilkLines variant="c" />
-        <div className="container" style={{ position: "relative", zIndex: 2, display: "grid", gap: "2.5rem" }}>
+        <div className="container mfg-chapter-stage" style={{ position: "relative", zIndex: 2, display: "grid", gap: "2.5rem", willChange: "transform, opacity" }}>
           <ManufacturingProgressBar activeNum="03" />
 
           <div
@@ -293,21 +441,16 @@ export default function ManufacturingChapters() {
               alignItems: "center",
             }}
           >
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-              style={{ display: "grid", gap: "1.2rem", justifyItems: "start" }}
-            >
+            <div style={{ display: "grid", gap: "1.2rem", justifyItems: "start" }}>
               <span className="section-index">03 / 04 // GOODYEAR WELT &amp; CORK FILLING</span>
               <h2
                 id="stage-03-title"
+                className="mfg-ch-heading"
                 style={{ fontFamily: "var(--font-serif)", fontSize: "clamp(2.2rem, 1.5rem + 2.8vw, 3.8rem)", lineHeight: 1.04 }}
               >
                 Built for Generations
               </h2>
-              <p style={{ margin: 0, color: "#d4cec4", fontSize: "0.98rem", lineHeight: 1.7 }}>
+              <p className="mfg-ch-desc" style={{ margin: 0, color: "#d4cec4", fontSize: "0.98rem", lineHeight: 1.7 }}>
                 A continuous 360-degree lock-stitched Goodyear welt unites upper, insole, and oak-bark outsole around
                 a natural cork cushioning bed and tempered steel shank for lifelong structural durability.
               </p>
@@ -321,6 +464,7 @@ export default function ManufacturingChapters() {
                 ].map((spec) => (
                   <li
                     key={spec}
+                    className="mfg-ch-spec"
                     style={{
                       display: "flex",
                       alignItems: "center",
@@ -341,19 +485,19 @@ export default function ManufacturingChapters() {
                 <span>NEXT: 04 HAND-BURNISHING</span>
                 <ArrowDown size={14} aria-hidden="true" />
               </a>
-            </motion.div>
+            </div>
 
             <div style={{ display: "grid", gap: "1rem" }}>
               <div style={{ padding: "0.65rem", border: "1px solid rgba(197, 160, 89, 0.35)", background: "#050506", overflow: "hidden" }}>
                 <img
                   src="/images/stage-master-assembly.jpg"
                   alt="Master cobbler stitching Goodyear welt on vintage machine"
-                  className="mfg-parallax-img"
+                  className="mfg-img-stage3"
                   loading="lazy"
-                  style={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover", display: "block" }}
+                  style={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover", display: "block", willChange: "transform, clip-path" }}
                 />
               </div>
-              <div style={{ padding: "0.5rem", border: "1px solid rgba(197, 160, 89, 0.22)", background: "#050506" }}>
+              <div className="mfg-depth-layer" style={{ padding: "0.5rem", border: "1px solid rgba(197, 160, 89, 0.22)", background: "#050506" }}>
                 <img
                   src="/images/aurelius-blueprint.jpg"
                   alt="Exploded cross-section of Goodyear welt, cork filling, and stacked heel"
@@ -366,9 +510,10 @@ export default function ManufacturingChapters() {
         </div>
       </section>
 
-      {/* PAGE 5 — 04 HAND-BURNISHING & PATINA (Editorial Finale) */}
+      {/* PAGE 5 — 04 HAND-BURNISHING & PATINA */}
       <section
         id="stage-04"
+        className="mfg-chapter"
         aria-labelledby="stage-04-title"
         style={{
           position: "relative",
@@ -382,7 +527,7 @@ export default function ManufacturingChapters() {
         }}
       >
         <GoldSilkLines variant="d" />
-        <div className="container" style={{ position: "relative", zIndex: 2, display: "grid", gap: "2.5rem" }}>
+        <div className="container mfg-chapter-stage" style={{ position: "relative", zIndex: 2, display: "grid", gap: "2.5rem", willChange: "transform, opacity" }}>
           <ManufacturingProgressBar activeNum="04" />
 
           <div
@@ -398,9 +543,9 @@ export default function ManufacturingChapters() {
                 <img
                   src="/images/stage-patina-finishing.jpg"
                   alt="Master artisan hand-burnishing cognac leather Oxford with carnauba wax"
-                  className="mfg-parallax-img"
+                  className="mfg-img-stage4"
                   loading="lazy"
-                  style={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover", display: "block" }}
+                  style={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover", display: "block", willChange: "transform, opacity" }}
                 />
               </div>
               <div style={{ padding: "0.5rem", border: "1px solid rgba(197, 160, 89, 0.22)", background: "#050506" }}>
@@ -413,21 +558,16 @@ export default function ManufacturingChapters() {
               </div>
             </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-              style={{ display: "grid", gap: "1.2rem", justifyItems: "start" }}
-            >
+            <div style={{ display: "grid", gap: "1.2rem", justifyItems: "start" }}>
               <span className="section-index">04 / 04 // HAND-BURNISHING &amp; PATINA</span>
               <h2
                 id="stage-04-title"
+                className="mfg-ch-heading"
                 style={{ fontFamily: "var(--font-serif)", fontSize: "clamp(2.2rem, 1.5rem + 2.8vw, 3.8rem)", lineHeight: 1.04 }}
               >
                 The Art of the Patina
               </h2>
-              <p style={{ margin: 0, color: "#d4cec4", fontSize: "0.98rem", lineHeight: 1.7 }}>
+              <p className="mfg-ch-desc" style={{ margin: 0, color: "#d4cec4", fontSize: "0.98rem", lineHeight: 1.7 }}>
                 Artisan hands apply layered dyes, natural oils, and a carnauba and beeswax seal—building a deep
                 cognac-to-espresso patina and a mirror-gloss toe cap before final bench inspection.
               </p>
@@ -441,6 +581,7 @@ export default function ManufacturingChapters() {
                 ].map((spec) => (
                   <li
                     key={spec}
+                    className="mfg-ch-spec"
                     style={{
                       display: "flex",
                       alignItems: "center",
@@ -461,7 +602,7 @@ export default function ManufacturingChapters() {
                 <span>BACK TO HERO</span>
                 <ArrowUp size={14} aria-hidden="true" />
               </a>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
