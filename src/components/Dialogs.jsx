@@ -1,12 +1,11 @@
 import { useEffect, useState } from "react";
 
 const SEARCH_ITEMS = [
-  { href: "#hero", label: "Timeless Elegance — Hero Film" },
-  { href: "#anatomy", label: "Anatomy of Craftsmanship — 6-Layer Breakdown" },
-  { href: "#aurelius", label: "Aurelius / Atelier — The Oxford No. 04" },
-  { href: "#webgl-viewer", label: "3D Model Viewer — WebGL Wireframe & Turntable" },
-  { href: "#collection", label: "The Collection — Kensington, Diplomat & Oxford No. 04" },
-  { href: "#atelier", label: "The Virtual Atelier — 360° Bespoke Lab" },
+  { href: "#hero", label: "The Kensington Oxford — Hero Film" },
+  { href: "#stage-01", label: "01 Last Sculpting & Shaping" },
+  { href: "#stage-02", label: "02 Clicking & Leather Grading" },
+  { href: "#stage-03", label: "03 Goodyear Welt & Cork Filling" },
+  { href: "#stage-04", label: "04 Hand-Burnishing & Patina" },
 ];
 
 function useLightDismissFallback(dialogRef) {

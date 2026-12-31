@@ -3,12 +3,10 @@ import { Menu, Search, ShoppingBag } from "lucide-react";
 
 const NAV_ITEMS = [
   { href: "#hero", label: "Home" },
-  { href: "#manufacturing", label: "Making Of" },
-  { href: "#anatomy", label: "Anatomy" },
-  { href: "#aurelius", label: "The Oxford" },
-  { href: "#webgl-viewer", label: "3D Viewer" },
-  { href: "#collection", label: "Collection" },
-  { href: "#atelier", label: "Atelier" },
+  { href: "#stage-01", label: "01 Last Sculpting" },
+  { href: "#stage-02", label: "02 Leather Grading" },
+  { href: "#stage-03", label: "03 Goodyear Welt" },
+  { href: "#stage-04", label: "04 Hand-Burnishing" },
 ];
 
 export default function Navbar({ cartCount, onOpenSearch, onOpenCart }) {

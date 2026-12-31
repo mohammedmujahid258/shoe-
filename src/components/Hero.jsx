@@ -220,15 +220,15 @@ export default function Hero() {
           <div ref={slide3Ref} className="hero-overlay-slide" style={{ opacity: 0, pointerEvents: "none" }}>
             <span className="hero-kicker">DISCOVER THE ARCHITECTURE</span>
             <h2 className="hero-scrub-title">STEP INTO HERITAGE</h2>
-            <a href="#anatomy" className="btn-brass-hero">
-              <span>EXPLORE ANATOMY</span>
+            <a href="#stage-01" className="btn-brass-hero">
+              <span>EXPLORE CRAFT</span>
               <span aria-hidden="true">↓</span>
             </a>
           </div>
         </div>
 
         {/* Bottom Scroll Indicator (fades out after scrolling starts) */}
-        <a ref={cueRef} href="#anatomy" className="scroll-inspect-cue" aria-label="Scroll to inspect">
+        <a ref={cueRef} href="#stage-01" className="scroll-inspect-cue" aria-label="Scroll to inspect">
           <span className="inspect-dot" aria-hidden="true" />
           <span>SCROLL TO INSPECT</span>
         </a>

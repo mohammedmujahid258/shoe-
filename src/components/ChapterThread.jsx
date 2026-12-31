@@ -2,13 +2,11 @@ import { useEffect, useState } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 
 const CHAPTERS = [
-  { id: "hero", num: "01", label: "Hero" },
-  { id: "manufacturing", num: "02", label: "Craft Film" },
-  { id: "anatomy", num: "03", label: "Anatomy" },
-  { id: "aurelius", num: "04", label: "Aurelius" },
-  { id: "webgl-viewer", num: "05", label: "3D Viewer" },
-  { id: "collection", num: "06", label: "Collection" },
-  { id: "atelier", num: "07", label: "Atelier" },
+  { id: "hero", num: "00", label: "Hero" },
+  { id: "stage-01", num: "01", label: "Last Sculpting" },
+  { id: "stage-02", num: "02", label: "Leather Grading" },
+  { id: "stage-03", num: "03", label: "Goodyear Welt" },
+  { id: "stage-04", num: "04", label: "Hand-Burnishing" },
 ];
 
 export default function ChapterThread() {
