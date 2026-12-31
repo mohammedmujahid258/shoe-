@@ -5,6 +5,7 @@ import ChapterThread from "./components/ChapterThread.jsx";
 import Hero from "./components/Hero.jsx";
 import ManufacturingDocumentary from "./components/ManufacturingDocumentary.jsx";
 import ManufacturingChapters from "./components/ManufacturingChapters.jsx";
+import BrownFormalSeries from "./components/BrownFormalSeries.jsx";
 import CartDrawer from "./components/CartDrawer.jsx";
 import { CheckoutDialog, SearchDialog } from "./components/Dialogs.jsx";
 
@@ -17,6 +18,17 @@ export default function App() {
   const checkoutDialogRef = useRef(null);
 
   const cartCount = cartItems.reduce((sum, item) => sum + item.qty, 0);
+
+  const handleAddItem = (newItem) => {
+    setCartItems((prev) => {
+      const existing = prev.find((i) => i.id === newItem.id);
+      if (existing) {
+        return prev.map((i) => (i.id === newItem.id ? { ...i, qty: i.qty + 1 } : i));
+      }
+      return [...prev, { ...newItem, qty: 1 }];
+    });
+    setCartOpen(true);
+  };
 
   const handleUpdateQty = (id, delta) => {
     setCartItems((prev) =>
@@ -46,6 +58,7 @@ export default function App() {
         <Hero />
         <ManufacturingDocumentary />
         <ManufacturingChapters />
+        <BrownFormalSeries onAddItem={handleAddItem} />
       </main>
 
       <CartDrawer
