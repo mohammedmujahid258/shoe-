@@ -6,6 +6,7 @@ import Hero from "./components/Hero.jsx";
 import ManufacturingDocumentary from "./components/ManufacturingDocumentary.jsx";
 import ManufacturingChapters from "./components/ManufacturingChapters.jsx";
 import BrownFormalSeries from "./components/BrownFormalSeries.jsx";
+import PopularProducts from "./components/PopularProducts.jsx";
 import CartDrawer from "./components/CartDrawer.jsx";
 import { CheckoutDialog, SearchDialog } from "./components/Dialogs.jsx";
 
@@ -59,6 +60,7 @@ export default function App() {
         <ManufacturingDocumentary />
         <ManufacturingChapters />
         <BrownFormalSeries onAddItem={handleAddItem} />
+        <PopularProducts onAddItem={handleAddItem} />
       </main>
 
       <CartDrawer

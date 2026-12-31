@@ -90,6 +90,32 @@ export default function PopularProducts({ onAddItem, onOpenStory }) {
 
   return (
     <section id="popular-products" aria-labelledby="popular-heading" className="popular-section">
+      {/* Top Bar */}
+      <div
+        style={{
+          borderBottom: "1px solid rgba(255, 255, 255, 0.08)",
+          paddingBlock: "1rem",
+          marginBottom: "clamp(1.75rem, 1.2rem + 2vw, 3rem)",
+        }}
+      >
+        <div
+          className="popular-container"
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: "1rem",
+          }}
+        >
+          <span style={{ fontFamily: "var(--font-serif)", fontSize: "1.05rem", letterSpacing: "0.2em", color: "#f5ead6" }}>
+            AURELIUS / ATELIER
+          </span>
+          <a href="#brown-formal-series" className="popular-view-all">
+            01 – 06 // VIEW ALL
+          </a>
+        </div>
+      </div>
+
       <div className="popular-container">
         {/* Header */}
         <motion.div
