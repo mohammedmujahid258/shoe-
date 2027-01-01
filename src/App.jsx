@@ -1,102 +1,93 @@
-import { useRef, useState } from "react";
-import LoadingScreen from "./components/LoadingScreen.jsx";
-import Navbar from "./components/Navbar.jsx";
-import ChapterThread from "./components/ChapterThread.jsx";
+import { useEffect, useState } from "react";
+import LuxuryNavbar from "./components/LuxuryNavbar.jsx";
 import Hero from "./components/Hero.jsx";
-import ManufacturingDocumentary from "./components/ManufacturingDocumentary.jsx";
-import ManufacturingChapters from "./components/ManufacturingChapters.jsx";
-import BrownFormalSeries from "./components/BrownFormalSeries.jsx";
-import PopularProducts from "./components/PopularProducts.jsx";
-import HeirloomFinale from "./components/HeirloomFinale.jsx";
-import ProductDetailView from "./components/ProductDetailView.jsx";
-import CartDrawer from "./components/CartDrawer.jsx";
-import { CheckoutDialog, SearchDialog } from "./components/Dialogs.jsx";
+import CollectionPage from "./components/CollectionPage.jsx";
+import ArtOfFootwear from "./components/ArtOfFootwear.jsx";
+import AboutPage from "./components/AboutPage.jsx";
+import SiteFooter from "./components/SiteFooter.jsx";
+
+function isAboutPath(pathname) {
+  return /^\/about\/?$/i.test(pathname);
+}
 
 export default function App() {
-  const [cartItems, setCartItems] = useState([]);
-  const [cartOpen, setCartOpen] = useState(false);
-  const [checkoutItems, setCheckoutItems] = useState([]);
-  const [activeProduct, setActiveProduct] = useState(null);
+  const [selectedCategory, setSelectedCategory] = useState("loafer");
+  const [selectedColour, setSelectedColour] = useState("brown");
+  const [currentPage, setCurrentPage] = useState(() =>
+    isAboutPath(window.location.pathname) ? "about" : "home"
+  );
 
-  const searchDialogRef = useRef(null);
-  const checkoutDialogRef = useRef(null);
+  useEffect(() => {
+    const onPopState = () => {
+      setCurrentPage(isAboutPath(window.location.pathname) ? "about" : "home");
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
 
-  const cartCount = cartItems.reduce((sum, item) => sum + item.qty, 0);
-
-  const handleAddItem = (newItem) => {
-    setCartItems((prev) => {
-      const existing = prev.find((i) => i.id === newItem.id);
-      if (existing) {
-        return prev.map((i) => (i.id === newItem.id ? { ...i, qty: i.qty + 1 } : i));
-      }
-      return [...prev, { ...newItem, qty: 1 }];
-    });
-    setCartOpen(true);
+  const navigateTo = (page, hash = "") => {
+    const targetUrl = page === "about" ? "/about" : hash ? `/${hash}` : "/";
+    if (window.location.pathname !== (page === "about" ? "/about" : "/")) {
+      window.history.pushState({}, "", targetUrl);
+    }
+    setCurrentPage(page);
+    if (page === "home" && hash) {
+      requestAnimationFrame(() => {
+        document.querySelector(hash)?.scrollIntoView({ behavior: "smooth" });
+      });
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   };
 
-  const handleUpdateQty = (id, delta) => {
-    setCartItems((prev) =>
-      prev
-        .map((item) => (item.id === id ? { ...item, qty: item.qty + delta } : item))
-        .filter((item) => item.qty > 0)
-    );
+  const handleSelectCategory = (cat) => {
+    if (currentPage !== "home") {
+      navigateTo("home", "");
+    }
+    setSelectedCategory(cat);
   };
 
-  const handleCheckoutFromCart = () => {
-    setCartOpen(false);
-    setCheckoutItems(cartItems);
-    checkoutDialogRef.current?.showModal();
+  const handleInspectShoe = (item) => {
+    setSelectedCategory(item.category);
+    setSelectedColour(item.colourKey);
+    document.getElementById("art-of-footwear")?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
-    <div style={{ backgroundColor: "#121316" }}>
-      <LoadingScreen />
-      <Navbar
-        cartCount={cartCount}
-        onOpenSearch={() => searchDialogRef.current?.showModal()}
-        onOpenCart={() => setCartOpen(true)}
+    <div className="site-shell">
+      <div className="global-site-bg" aria-hidden="true" />
+      <LuxuryNavbar
+        selectedCategory={selectedCategory}
+        currentPage={currentPage}
+        onSelectCategory={handleSelectCategory}
+        onNavigateHome={() => navigateTo("home", "")}
+        onNavigateCollection={() => navigateTo("home", "#collection")}
+        onNavigateAbout={() => navigateTo("about")}
       />
-      <ChapterThread />
-
       <main>
-        <Hero />
-        <ManufacturingDocumentary />
-        <ManufacturingChapters />
-        <BrownFormalSeries onAddItem={handleAddItem} onOpenStory={(s) => setActiveProduct(s)} />
-        <PopularProducts onAddItem={handleAddItem} onOpenStory={setActiveProduct} />
-        <HeirloomFinale
-          onProceedCheckout={() => {
-            if (cartItems.length === 0) {
-              handleAddItem({
-                id: "heirloom-monk-07-us8",
-                title: "THE MONK STRAP // No. 07",
-                variant: "Deep Chestnut Full-Grain • US 8",
-                price: 385,
-                image: "/images/heirloom-finale.jpg",
-              });
-            } else {
-              setCartOpen(true);
-            }
-          }}
-        />
+        {currentPage === "about" ? (
+          <AboutPage />
+        ) : (
+          <>
+            <Hero
+              selectedCategory={selectedCategory}
+              selectedColour={selectedColour}
+              onSelectColour={setSelectedColour}
+            />
+            <CollectionPage
+              selectedCategory={selectedCategory}
+              selectedColour={selectedColour}
+              onInspectShoe={handleInspectShoe}
+            />
+            <ArtOfFootwear />
+          </>
+        )}
       </main>
-
-      <ProductDetailView
-        product={activeProduct}
-        onClose={() => setActiveProduct(null)}
-        onAddItem={handleAddItem}
+      <SiteFooter
+        onNavigateHome={() => navigateTo("home", "")}
+        onNavigateCollection={() => navigateTo("home", "#collection")}
+        onNavigateAbout={() => navigateTo("about")}
       />
-
-      <CartDrawer
-        isOpen={cartOpen}
-        onClose={() => setCartOpen(false)}
-        cartItems={cartItems}
-        onUpdateQty={handleUpdateQty}
-        onCheckout={handleCheckoutFromCart}
-      />
-
-      <SearchDialog dialogRef={searchDialogRef} />
-      <CheckoutDialog dialogRef={checkoutDialogRef} items={checkoutItems} />
     </div>
   );
 }
